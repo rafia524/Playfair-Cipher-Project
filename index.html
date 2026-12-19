@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Playfair Cipher System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Playfair Cipher</h1>
+        <p class="subtitle">
+            Encryption and Decryption System
+        </p>
+
+        <label>Enter Keyword:</label>
+        <input type="text" id="key" value="MONARCHY">
+
+        <label>Enter Message:</label>
+        <textarea id="message"
+            placeholder="Enter your message here..."></textarea>
+
+        <div class="buttons">
+            <button onclick="encryptMessage()">
+                Encrypt
+            </button>
+
+            <button onclick="decryptMessage()">
+                Decrypt
+            </button>
+        </div>
+
+        <label>Result:</label>
+        <textarea id="result" readonly
+            placeholder="Your result will appear here..."></textarea>
+
+        <h2>5 × 5 Key Matrix</h2>
+
+        <div id="matrix" class="matrix"></div>
+
+        <p id="status"></p>
+
+    </div>
+	<section class="info-section">
+
+	    <h2>Introduction to Playfair Cipher</h2>
+
+	    <p>
+	        Playfair Cipher is a traditional encryption
+	        technique used to protect secret messages.
+	        It was invented by Charles Wheatstone in 1854
+	        and promoted by Lord Playfair.
+	    </p>
+
+	    <p>
+	        Unlike simple substitution ciphers, Playfair
+	        encrypts two letters at a time. It uses a
+	        5 × 5 matrix containing 25 letters of the
+	        English alphabet. I and J share one position.
+	    </p>
+
+	    <h3>Purpose of Playfair Cipher</h3>
+
+	    <p>
+	        Its main purpose is to convert readable
+	        messages into secret text using a keyword
+	        and specific encryption rules.
+	    </p>
+
+	</section>
+	<section class="info-section">
+
+	    <h2>Working of Playfair Cipher</h2>
+
+	    <p>
+	        Playfair Cipher encrypts two letters at a time.
+	        These two letters are called a pair or digraph.
+	    </p>
+
+	    <h3>Step 1: Generate Key Matrix</h3>
+	    <p>
+	        A 5 × 5 matrix is created using a secret keyword.
+	        Duplicate letters are removed. I and J share one position.
+	    </p>
+
+	    <h3>Step 2: Prepare Plaintext</h3>
+	    <p>
+	        The message is converted into uppercase letters
+	        and divided into pairs. X is added when needed.
+	    </p>
+
+	    <h3>Step 3: Apply Encryption Rules</h3>
+	    <p>
+	        Each pair is encrypted according to its position
+	        in the 5 × 5 matrix.
+	    </p>
+
+	    <h3>Step 4: Generate Ciphertext</h3>
+	    <p>
+	        All encrypted pairs are combined to create
+	        the final ciphertext.
+	    </p>
+
+	    <h3>Step 5: Decryption</h3>
+	    <p>
+	        Decryption reverses the encryption rules
+	        to recover the original message.
+	    </p>
+
+	</section>
+	<section class="info-section">
+
+	    <h2>Encryption Rules</h2>
+
+	    <h3>1. Same Row Rule</h3>
+	    <p>
+	        If both letters are in the same row,
+	        replace each letter with the letter
+	        immediately on its right.
+	    </p>
+
+	    <h3>2. Same Column Rule</h3>
+	    <p>
+	        If both letters are in the same column,
+	        replace each letter with the letter
+	        immediately below it.
+	    </p>
+
+	    <h3>3. Rectangle Rule</h3>
+	    <p>
+	        If letters are in different rows and columns,
+	        replace each letter with the letter in
+	        the same row but the other letter's column.
+	    </p>
+
+	</section>
+	<section class="info-section">
+
+	    <h2>Decryption Rules</h2>
+
+	    <p>
+	        Decryption converts encrypted text back
+	        into readable plaintext.
+	    </p>
+
+	    <h3>1. Same Row Rule</h3>
+	    <p>
+	        Move each letter one position to the left.
+	    </p>
+
+	    <h3>2. Same Column Rule</h3>
+	    <p>
+	        Move each letter one position upward.
+	    </p>
+
+	    <h3>3. Rectangle Rule</h3>
+	    <p>
+	        Use the same rectangle rule as encryption.
+	        Replace each letter with the letter in
+	        the same row and the other letter's column.
+	    </p>
+
+	</section>
+	<section class="info-section">
+
+	    <h2>Advantages of Playfair Cipher</h2>
+
+	    <p>
+	        1. It encrypts two letters at a time.
+	    </p>
+
+	    <p>
+	        2. It is stronger than simple monoalphabetic substitution.
+	    </p>
+
+	    <p>
+	        3. It hides single-letter frequency patterns.
+	    </p>
+
+	    <p>
+	        4. It is easy to understand and implement.
+	    </p>
+
+	    <p>
+	        5. It is useful for learning basic cryptography.
+	    </p>
+
+	</section>
+	<section class="info-section">
+
+	    <h2>Limitations of Playfair Cipher</h2>
+
+	    <p>
+	        1. It is not secure enough for modern communication.
+	    </p>
+
+	    <p>
+	        2. It can be attacked using frequency analysis.
+	    </p>
+
+	    <p>
+	        3. It requires a secret keyword for encryption and decryption.
+	    </p>
+
+	    <p>
+	        4. It cannot directly encrypt single letters.
+	    </p>
+
+	    <p>
+	        5. It uses a fixed 5 × 5 matrix.
+	    </p>
+
+	</section>
+	<section class="info-section">
+
+	    <h2>Security Attacks on Playfair Cipher</h2>
+
+	    <h3>1. Brute Force Attack</h3>
+	    <p>
+	        An attacker tries different possible keys
+	        to discover the secret keyword.
+	    </p>
+
+	    <h3>2. Frequency Analysis</h3>
+	    <p>
+	        An attacker studies repeated letter pairs
+	        in encrypted messages to find patterns.
+	    </p>
+
+	    <h3>3. Known Plaintext Attack</h3>
+	    <p>
+	        An attacker uses a known original message
+	        and its encrypted form to study the cipher.
+	    </p>
+
+	</section>
+	<section class="info-section">
+
+	    <h2>Security Measures</h2>
+
+	    <p>
+	        1. Use a strong and secret keyword.
+	    </p>
+
+	    <p>
+	        2. Never share the encryption key with unauthorized people.
+	    </p>
+
+	    <p>
+	        3. Avoid reusing the same key for different messages.
+	    </p>
+
+	    <p>
+	        4. Use modern encryption algorithms like AES
+	        for real-world data protection.
+	    </p>
+
+	    <p>
+	        5. Playfair Cipher should only be used for
+	        educational purposes, not modern security.
+	    </p>
+
+	</section>
+	<section class="info-section">
+
+	    <h2>Real-Life Applications of Playfair Cipher</h2>
+
+	    <p>
+	        1. It was historically used for military communication.
+	    </p>
+
+	    <p>
+	        2. It was used to protect secret messages.
+	    </p>
+
+	    <p>
+	        3. It is used in educational institutions
+	        to teach cryptography.
+	    </p>
+
+	    <p>
+	        4. It helps students understand encryption
+	        and decryption techniques.
+	    </p>
+
+	    <p>
+	        5. Today, it is mainly used for learning
+	        and demonstration purposes.
+	    </p>
+
+	</section>
+	<section class="info-section">
+
+	    <h2>Conclusion</h2>
+
+	    <p>
+	        Playfair Cipher is a classical encryption
+	        technique that encrypts two letters at a time.
+	        It uses a 5 × 5 key matrix and different rules
+	        for encryption and decryption.
+	    </p>
+
+	    <p>
+	        In this project, we developed a web-based
+	        Playfair Cipher system using HTML, CSS and
+	        JavaScript. Users can enter a keyword and
+	        message to encrypt or decrypt text.
+	    </p>
+
+	    <p>
+	        This project helps us understand the basic
+	        concepts of cryptography and information security.
+	    </p>
+
+	</section>
+	<section class="info-section">
+
+	    <h2>About This Project</h2>
+
+	    <p>
+	        Project Name: Playfair Cipher Encryption
+	        and Decryption System
+	    </p>
+
+	    <p>
+	        Technologies Used: HTML, CSS and JavaScript
+	    </p>
+
+	    <p>
+	        Project Type: Information Security Project
+	    </p>
+
+	    <p>
+	        Main Features:
+	        <br>
+	        - Generate a 5 × 5 key matrix.
+	        <br>
+	        - Encrypt messages.
+	        <br>
+	        - Decrypt encrypted messages.
+	        <br>
+	        - Display encryption results.
+	    </p>
+
+	</section>
+    <script src="script.js"></script>
+
+</body>
+</html>
